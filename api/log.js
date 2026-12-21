@@ -6,7 +6,7 @@ const MAX_RESPONSE_CHARS = 4_000_000;
 let client;
 
 const collection = () => {
-    client = client || new MongoClient(process.env.MONGODB_URI);
+    client = client || new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
     return client.db("bw_debug").collection("app_logs");
 };
 
@@ -48,6 +48,8 @@ module.exports = async (req, res) => {
         return reply(405, "method not allowed");
     } catch (e) {
         console.error("Log request failed:", e.message);
-        return reply(500, "error");
+        client = undefined;
+        // Only callers with a valid key get this far.
+        return reply(500, `${e.name}: ${e.message}`);
     }
 };
