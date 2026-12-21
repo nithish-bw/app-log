@@ -1,0 +1,5 @@
+{
+  "name": "bw-log-server",
+  "private": true,
+  "dependencies": { "mongodb": "^6.0.0" }
+}
